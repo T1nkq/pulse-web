@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pulse — Музыка, тексты и друзья. Без лишнего.</title>
+  <meta name="description" content="Бесплатный лёгкий музыкальный плеер для Windows и Android без рекламы и регистрации. YouTube Music + SoundCloud, живые тексты, оверлей, комнаты и 6 виджетов Android." />
+  <meta name="theme-color" content="#050508" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-grid"></div>
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+  </div>
+
+  <!-- Navbar -->
+  <div class="nav-wrap">
+    <header class="nav">
+      <a class="brand" href="#">
+        <span class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path fill="#FF2D55" d="M5.8,3.6 C6.8,3.6 7.5,4.4 7.3,5.4 L4.9,18.9 C4.7,19.9 3.8,20.5 2.8,20.4 C1.8,20.2 1.2,19.3 1.4,18.3 L3.8,4.8 C4.0,4.0 4.8,3.6 5.8,3.6 Z"/>
+            <path fill="#FF4D6D" d="M13.2,3.6 C14.2,3.6 14.9,4.4 14.7,5.4 L13.1,14.2 C12.9,15.2 12.0,15.8 11.0,15.7 C10.0,15.5 9.4,14.6 9.6,13.6 L11.2,4.8 C11.4,4.0 12.2,3.6 13.2,3.6 Z"/>
+            <path fill="#FF7A96" d="M20.2,6.2 C21.2,6.2 21.9,7.0 21.7,8.0 L20.8,12.8 C20.6,13.8 19.7,14.4 18.7,14.3 C17.7,14.1 17.1,13.2 17.3,12.2 L18.2,7.4 C18.4,6.6 19.2,6.2 20.2,6.2 Z"/>
+          </svg>
+        </span>
+        <span>Pulse</span>
+        <span class="ver-pill" id="nav-version">v1.2.1</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Навигация">
+        <a href="#features" data-i18n="nav_features">Возможности</a>
+        <a href="#overlay" data-i18n="nav_overlay">Оверлей</a>
+        <a href="#android" data-i18n="nav_android">Android</a>
+        <a href="#download" data-i18n="nav_download">Скачать</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button class="lang-btn active" data-lang="ru">RU</button>
+          <button class="lang-btn" data-lang="uk">UA</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <a class="icon-link" href="https://github.com/T1nkq/pulse-web" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1-.02-1.96-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+        </a>
+        <a class="btn btn-nav" href="#download">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span data-i18n="nav_cta">Скачать</span>
+        </a>
+      </div>
+    </header>
+  </div>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-badge">
+          <span class="live-dot"></span>
+          <span data-i18n="hero_badge">Бесплатно · Без рекламы · Без аккаунта · Windows & Android</span>
+        </div>
+
+        <h1 class="hero-title" data-i18n-html="hero_title">
+          Музыка, тексты и друзья.<br /><span class="accent-word">Без лишнего.</span>
+        </h1>
+
+        <p class="hero-sub" data-i18n="hero_sub">
+          Сверхлёгкий плеер для ПК и Android с мгновенным поиском по YouTube Music и SoundCloud, живыми текстами, настраиваемым оверлеем и комнатами. Открыл, скачал и слушаешь — без регистрации.
+        </p>
+
+        <div class="hero-ctas">
+          <a id="hero-dl-win" class="btn btn-primary" href="https://pulse-updates.t1nkq.workers.dev/Pulse-Setup.exe" data-dl-kind="windows">
+            <span class="rec-tag" data-i18n="rec_tag">Для тебя</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.45 10.94 4.3v7.15H3V5.45zm0 13.1 7.94 1.15v-7.1H3v5.95zm8.84 1.28L21 21v-8.4h-9.16v7.23zm0-15.66v7.28H21V3l-9.16 1.17z"/></svg>
+            <span data-i18n="cta_win">Скачать для Windows</span>
+            <span class="btn-sub" id="hero-win-meta">v1.2.1 · 7.6 MB</span>
+          </a>
+
+          <a id="hero-dl-apk" class="btn btn-glass" href="https://pulse-updates.t1nkq.workers.dev/Pulse.apk" data-dl-kind="android">
+            <span class="rec-tag" data-i18n="rec_tag">Для тебя</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.46 11.46 0 0 0-8.94 0L5.65 5.67c-.19-.28-.54-.37-.83-.22-.3.16-.42.54-.26.85L6.4 9.48A10.78 10.78 0 0 0 1 18h22a10.78 10.78 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>
+            <span data-i18n="cta_apk">Скачать Android APK</span>
+            <span class="btn-sub" id="hero-apk-meta">v1.2.6 · 19.8 MB</span>
+          </a>
+        </div>
+
+        <div class="hero-trust">
+          <span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span data-i18n="trust_1">Прямая загрузка с Cloudflare CDN</span>
+          </span>
+          <span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+            <span data-i18n="trust_2">Без аккаунта и рекламы</span>
+          </span>
+          <span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            <span data-i18n="trust_3">~65 МБ RAM на ПК</span>
+          </span>
+          <span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12a9 9 0 0 1-9 9m9-9a9 9 0 0 0-9-9m9 9H3m9 9a9 9 0 0 1-9-9m9 9c1.66 0 3-4.03 3-9s-1.34-9-3-9m0 18c-1.66 0-3-4.03-3-9s1.34-9 3-9"/></svg>
+            <span data-i18n="trust_4">Автообновления в один клик</span>
+          </span>
+        </div>
+
+        <!-- Clean Interactive Pulse App Showcase -->
+        <div class="showcase-stage reveal">
+          <div class="showcase-glow"></div>
+          <div class="app-window">
+            <div class="app-titlebar">
+              <div class="tb-left">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                  <path fill="#FF2D55" d="M5.8,3.6 C6.8,3.6 7.5,4.4 7.3,5.4 L4.9,18.9 C4.7,19.9 3.8,20.5 2.8,20.4 C1.8,20.2 1.2,19.3 1.4,18.3 L3.8,4.8 C4.0,4.0 4.8,3.6 5.8,3.6 Z"/>
+                  <path fill="#FF4D6D" d="M13.2,3.6 C14.2,3.6 14.9,4.4 14.7,5.4 L13.1,14.2 C12.9,15.2 12.0,15.8 11.0,15.7 C10.0,15.5 9.4,14.6 9.6,13.6 L11.2,4.8 C11.4,4.0 12.2,3.6 13.2,3.6 Z"/>
+                  <path fill="#FF7A96" d="M20.2,6.2 C21.2,6.2 21.9,7.0 21.7,8.0 L20.8,12.8 C20.6,13.8 19.7,14.4 18.7,14.3 C17.7,14.1 17.1,13.2 17.3,12.2 L18.2,7.4 C18.4,6.6 19.2,6.2 20.2,6.2 Z"/>
+                </svg>
+                <span>Pulse</span>
+              </div>
+              <button class="tb-overlay-toggle" id="demo-overlay-toggle">
+                <span class="live-dot" style="width:6px;height:6px;box-shadow:none"></span>
+                <span data-i18n="demo_overlay_btn">Показать оверлей</span>
+              </button>
+              <div class="tb-dots"><i></i><i></i><i></i></div>
+            </div>
+
+            <!-- Floating Overlay Demo (toggled cleanly) -->
+            <div class="floating-overlay-demo" id="demo-overlay-box">
+              <div class="ov-pill">
+                <div class="mt-art" style="width:36px;height:36px"><img id="ov-art-img" src="./img/covers/weeknd.jpg" alt="" /></div>
+                <div class="mt-info">
+                  <div class="mt-title" id="ov-title">Blinding Lights</div>
+                  <div class="mt-artist" id="ov-artist">The Weeknd</div>
+                </div>
+                <span style="color:#ff2d55;font-size:14px">♥</span>
+              </div>
+              <div class="ov-lyric" id="ov-lyric-text">I said, ooh, I'm blinded by the lights</div>
+            </div>
+
+            <div class="app-body">
+              <aside class="app-sidebar">
+                <button class="side-tab active" data-view="vibe">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg>
+                  <span data-i18n="tab_vibe">Мой Вайб</span>
+                </button>
+                <button class="side-tab" data-view="search">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                  <span data-i18n="tab_search">Поиск</span>
+                </button>
+                <button class="side-tab" data-view="lyrics">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                  <span data-i18n="tab_lyrics">Текст песни</span>
+                </button>
+                <button class="side-tab" data-view="room">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                  <span data-i18n="tab_room">Комната</span>
+                </button>
+                <div class="side-sep"></div>
+                <div class="side-stat">
+                  <strong>Discord RPC</strong>
+                  <span data-i18n="side_rpc">Включён по умолчанию</span>
+                </div>
+              </aside>
+
+              <div class="app-main">
+                <!-- View 1: Мой Вайб + Daily Mixes -->
+                <div class="app-view active" id="view-vibe">
+                  <div class="vibe-hero-card">
+                    <div class="vibe-left">
+                      <div class="vibe-pill-tag">
+                        <span class="live-dot" style="width:6px;height:6px;box-shadow:none"></span>
+                        <span id="vibe-mode-subtitle" data-i18n="vibe_desc">Баланс твоих треков и новых открытий</span>
+                      </div>
+                      <div class="vibe-heading" data-i18n-html="vibe_heading">Мой <span>Вайб</span></div>
+                      <div class="vibe-controls-bar">
+                        <button class="vibe-play-btn" id="vibe-play-cta">▶ <span data-i18n="vibe_listen">Слушать</span></button>
+                        <div class="vibe-modes">
+                          <button class="vibe-mode-btn" data-vmode="familiar" data-i18n="vmode_1">Любимое</button>
+                          <button class="vibe-mode-btn active" data-vmode="balanced" data-i18n="vmode_2">50 на 50</button>
+                          <button class="vibe-mode-btn" data-vmode="discovery" data-i18n="vmode_3">Новое</button>
+                        </div>
+                      </div>
+                    </div>
+
+                    <svg class="vibe-orb-svg" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+                      <defs>
+                        <radialGradient id="orbGrad" cx="50%" cy="50%" r="50%">
+                          <stop offset="0%" stop-color="#FF5C7C" stop-opacity="0.95"/>
+                          <stop offset="65%" stop-color="#FF2D55" stop-opacity="0.45"/>
+                          <stop offset="100%" stop-color="#FF2D55" stop-opacity="0"/>
+                        </radialGradient>
+                      </defs>
+                      <circle cx="100" cy="100" r="74" fill="url(#orbGrad)" opacity="0.35"/>
+                      <circle cx="100" cy="100" r="64" stroke="#FF4D6D" stroke-width="1.5" stroke-dasharray="4 7" opacity="0.8"/>
+                      <circle cx="100" cy="100" r="48" stroke="#FF7A96" stroke-width="2" stroke-dasharray="3 6" opacity="0.9"/>
+                      <circle cx="100" cy="100" r="32" stroke="#FF2D55" stroke-width="2.5" stroke-dasharray="2 5"/>
+                      <circle cx="100" cy="100" r="82" stroke="rgba(255,77,109,0.28)" stroke-width="1" stroke-dasharray="2 9"/>
+                    </svg>
+                  </div>
+
+                  <div class="mix-section-title" data-i18n-html="mixes_title">Ваши <span>миксы</span></div>
+                  <div class="mix-grid" id="demo-mix-grid"></div>
+                </div>
+
+                <!-- View 2: Поиск -->
+                <div class="app-view" id="view-search">
+                  <div class="mock-search-bar">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ff4d6d" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                    <input id="demo-search-input" type="text" value="" placeholder="Название, артист или строчка из песни..." />
+                  </div>
+                  <div class="mock-search-chips">
+                    <button class="chip-btn active" data-q="">Все</button>
+                    <button class="chip-btn" data-q="SoundCloud">SoundCloud</button>
+                    <button class="chip-btn" data-q="The Weeknd">The Weeknd</button>
+                    <button class="chip-btn" data-q="Arctic Monkeys">Arctic Monkeys</button>
+                    <button class="chip-btn" data-q="Travis Scott">Travis Scott</button>
+                  </div>
+                  <div class="mini-track-list" id="demo-search-results"></div>
+                </div>
+
+                <!-- View 3: Текст песни -->
+                <div class="app-view" id="view-lyrics">
+                  <div class="mock-lyrics-box">
+                    <div class="mock-lyrics-left">
+                      <div class="mock-lyrics-cover">
+                        <img id="lyrics-cover-img" src="./img/covers/weeknd.jpg" alt="Cover" />
+                      </div>
+                      <div style="font-size:15px;font-weight:700" id="lyrics-cover-title">Blinding Lights</div>
+                      <div style="font-size:12.5px;color:var(--text-muted);margin-top:2px" id="lyrics-cover-artist">The Weeknd</div>
+                    </div>
+                    <div class="mock-lyrics-lines" id="demo-lyrics-lines"></div>
+                  </div>
+                </div>
+
+                <!-- View 4: Комната -->
+                <div class="app-view" id="view-room">
+                  <div style="font-size:20px;font-weight:800;letter-spacing:-0.025em" data-i18n="room_mock_title">Комната прослушивания</div>
+                  <div style="font-size:13px;color:var(--text-muted);margin-top:4px" data-i18n="room_mock_sub">Слушай музыку синхронно с друзьями — каждый может управлять очередью и перемоткой</div>
+                  <div class="mock-room-grid">
+                    <div class="room-subcard">
+                      <div style="font-size:13px;font-weight:700" data-i18n="room_active">Активная комната</div>
+                      <button class="room-code-pill" id="copy-room-code" title="Copy">K 7 M - 4 P X</button>
+                      <div class="room-members">
+                        <div class="member-pill"><span class="member-dot" style="background:#ff2d55">A</span> Alex · Host</div>
+                        <div class="member-pill"><span class="member-dot" style="background:#38bdf8">M</span> Mira</div>
+                        <div class="member-pill"><span class="member-dot" style="background:#a855f7">K</span> Kai</div>
+                      </div>
+                    </div>
+                    <div class="room-subcard">
+                      <div style="display:flex;justify-content:space-between;font-size:12px">
+                        <span style="color:var(--text-muted)">Cloudflare Edge WS</span>
+                        <span style="color:#4ade80;font-family:var(--font-mono)">● 16 ms</span>
+                      </div>
+                      <div style="font-size:12.5px;color:var(--text-muted)" data-i18n="room_sync_note">Работает одновременно между Windows и Android без задержек</div>
+                      <div class="sync-bars" aria-hidden="true">
+                        <span style="animation-delay:0s"></span><span style="animation-delay:.12s"></span>
+                        <span style="animation-delay:.24s"></span><span style="animation-delay:.08s"></span>
+                        <span style="animation-delay:.32s"></span><span style="animation-delay:.18s"></span>
+                        <span style="animation-delay:.4s"></span><span style="animation-delay:.14s"></span>
+                        <span style="animation-delay:.28s"></span><span style="animation-delay:.05s"></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Player Bar -->
+            <div class="app-playerbar">
+              <div class="pb-track">
+                <div class="mt-art"><img id="pb-art-img" src="./img/covers/weeknd.jpg" alt="" /></div>
+                <div class="mt-info">
+                  <div class="mt-title" id="pb-title">Blinding Lights</div>
+                  <div class="mt-artist" id="pb-artist">The Weeknd</div>
+                </div>
+              </div>
+
+              <div class="pb-controls">
+                <div class="pb-btns">
+                  <button class="pb-icon" id="pb-prev" aria-label="Previous">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
+                  </button>
+                  <button class="pb-play" id="pb-play" aria-label="Play or pause">
+                    <svg id="pb-play-icon" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+                  </button>
+                  <button class="pb-icon" id="pb-next" aria-label="Next">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+                  </button>
+                </div>
+                <div class="pb-progress">
+                  <span id="pb-cur">1:12</span>
+                  <div class="pb-bar"><div class="pb-fill" id="pb-fill"></div></div>
+                  <span id="pb-dur">3:20</span>
+                </div>
+              </div>
+
+              <div class="pb-right">
+                <span>Opus 160 kbps</span>
+                <span style="color:#ff6b8b">● LIVE</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bento Features -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-kicker">/features</div>
+        <h2 class="section-title" data-i18n="feat_heading">Всё продумано. От поиска до оверлея.</h2>
+        <p class="section-desc" data-i18n="feat_desc">
+          Чистый, быстрый и современный плеер для ПК и смартфона — без рекламы, подписок и лишнего шума.
+        </p>
+
+        <div class="bento-grid">
+          <!-- Card 1: Clean Overlay Customizer -->
+          <article class="bento-card span-7 reveal" id="overlay">
+            <div>
+              <span class="card-tag" data-i18n="tag_overlay">Оверлей поверх окон</span>
+              <h3 class="card-title" data-i18n="c1_title">Прозрачный оверлей с живым текстом поверх любых игр и приложений</h3>
+              <p class="card-text" data-i18n="c1_text">
+                Настраивай цвет фона, прозрачность, размер, шрифт и режим клик-сквозь прямо в настройках. Попробуй прямо здесь:
+              </p>
+            </div>
+
+            <div class="overlay-playground">
+              <div class="ov-preview-stage">
+                <div class="ov-live-card" id="pg-ov-card" style="background:rgba(14,14,20,0.82)">
+                  <div class="mt-art"><img src="./img/covers/daft.jpg" alt="Daft Punk" /></div>
+                  <div class="mt-info">
+                    <div class="mt-title">Instant Crush</div>
+                    <div class="mt-artist">Daft Punk, Julian Casablancas</div>
+                  </div>
+                  <span id="pg-ov-accent" style="color:#ff2d55;font-size:15px">♥</span>
+                </div>
+                <div class="ov-live-lyrics" id="pg-ov-lyrics" style="background:rgba(14,14,20,0.75);color:#ffffff">
+                  And we will never be alone again
+                </div>
+              </div>
+
+              <div class="ov-controls-row">
+                <div class="swatches" aria-label="Overlay theme color">
+                  <button class="swatch active" data-ov-bg="14,14,20" data-ov-accent="#ff2d55" style="background:#14141c" title="Obsidian"></button>
+                  <button class="swatch" data-ov-bg="34,12,22" data-ov-accent="#ff4d6d" style="background:#3a1426" title="Crimson"></button>
+                  <button class="swatch" data-ov-bg="12,24,38" data-ov-accent="#38bdf8" style="background:#122940" title="Arctic"></button>
+                  <button class="swatch" data-ov-bg="22,15,38" data-ov-accent="#a855f7" style="background:#261a44" title="Violet"></button>
+                </div>
+                <label class="opacity-slider">
+                  <span data-i18n="pg_opacity">Прозрачность</span>
+                  <input id="pg-opacity" type="range" min="30" max="96" value="82" />
+                </label>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2: Unified Search -->
+          <article class="bento-card span-5 reveal">
+            <div>
+              <span class="card-tag" data-i18n="tag_search">Мгновенный поиск</span>
+              <h3 class="card-title" data-i18n="c2_title">YouTube Music + SoundCloud и поиск по строчке</h3>
+              <p class="card-text" data-i18n="c2_text">
+                Оригинальные треки всегда сверху без каверов и мусора. Забыл название? Вбей строчку из текста — Pulse сам найдёт песню.
+              </p>
+            </div>
+            <div class="mini-track-list">
+              <div class="mini-track active">
+                <div class="mt-art"><img src="./img/covers/travis.jpg" alt="Travis Scott" /></div>
+                <div class="mt-info">
+                  <div class="mt-title">MY EYES</div>
+                  <div class="mt-artist">Travis Scott</div>
+                </div>
+                <span class="mt-dur">4:11</span>
+              </div>
+              <div class="mini-track">
+                <div class="mt-art"><img src="./img/covers/tvgirl.jpg" alt="TV Girl" /></div>
+                <div class="mt-info">
+                  <div class="mt-title">Not Allowed</div>
+                  <div class="mt-artist">TV Girl</div>
+                </div>
+                <span class="mt-badge">SoundCloud</span>
+              </div>
+              <div class="mini-track">
+                <div class="mt-art"><img src="./img/covers/frank.jpg" alt="Frank Ocean" /></div>
+                <div class="mt-info">
+                  <div class="mt-title">Nights</div>
+                  <div class="mt-artist">Frank Ocean</div>
+                </div>
+                <span class="mt-dur">5:07</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3: Android + 6 Widgets + PC Sync -->
+          <article class="bento-card span-12 reveal" id="android">
+            <div class="android-showcase">
+              <div>
+                <span class="card-tag" data-i18n="tag_android">Android + Синхронизация с ПК</span>
+                <h3 class="card-title" data-i18n="c3_title">6 нативных виджетов, островок HyperOS и вечная связка ПК ↔ телефон</h3>
+                <p class="card-text" data-i18n="c3_text">
+                  Свяжи компьютер и смартфон один раз по короткому коду — избранное, плейлисты, подписки, история и вкус «Моего Вайба» синхронизируются автоматически. Выбери стиль виджета:
+                </p>
+
+                <div class="widget-tabs" role="tablist">
+                  <button class="wtab active" data-wstyle="rect" data-i18n="w_rect">Стеклянная полоса</button>
+                  <button class="wtab" data-wstyle="ambient" data-i18n="w_ambient">Атмосфера 4×2</button>
+                  <button class="wtab" data-wstyle="vinyl" data-i18n="w_vinyl">Винил 2×2</button>
+                  <button class="wtab" data-wstyle="poster" data-i18n="w_poster">Постер 2×2</button>
+                  <button class="wtab" data-wstyle="mini" data-i18n="w_mini">Мини-капсула</button>
+                  <button class="wtab" data-wstyle="hub" data-i18n="w_hub">Вайб-центр</button>
+                </div>
+
+                <a class="btn btn-glass" href="https://pulse-updates.t1nkq.workers.dev/Pulse.apk" data-dl-kind="android" style="padding:11px 18px;font-size:13.5px">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  <span data-i18n="cta_apk_small">Скачать Android APK</span>
+                </a>
+              </div>
+
+              <div class="phone-frame">
+                <div class="phone-status">
+                  <span>19:15</span>
+                  <span class="phone-island"></span>
+                  <span>5G · 84%</span>
+                </div>
+                <div class="phone-widget-slot" id="phone-widget-slot"></div>
+                <div class="phone-sync-strip">
+                  <span data-i18n="sync_label">Связка с ПК</span>
+                  <code>PL9K-4XR2</code>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 4: Rooms -->
+          <article class="bento-card span-6 reveal">
+            <div>
+              <span class="card-tag" data-i18n="tag_rooms">Комнаты</span>
+              <h3 class="card-title" data-i18n="c4_title">Слушайте музыку синхронно с друзьями</h3>
+              <p class="card-text" data-i18n="c4_text">
+                Создай комнату в один клик и скинь 6-значный код другу. Управлять очередью, перематывать и включать треки могут все участники — на ПК и на телефоне одновременно.
+              </p>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,0.035);border:1px solid rgba(255,255,255,0.08)">
+              <span style="font-size:12.5px;color:var(--text-muted)" data-i18n="c4_badge">До 12 человек в комнате · WebSocket</span>
+              <span style="font-family:var(--font-mono);font-size:13px;color:#4ade80;font-weight:600">SYNCED</span>
+            </div>
+          </article>
+
+          <!-- Card 5: Bulk Add -->
+          <article class="bento-card span-6 reveal">
+            <div>
+              <span class="card-tag" data-i18n="tag_import">Перенос треков</span>
+              <h3 class="card-title" data-i18n="c5_title">Массовое добавление треков по точному названию</h3>
+              <p class="card-text" data-i18n="c5_text">
+                Вставь список любимых песен — Pulse проверит точное совпадение названия и добавит всё в Избранное за секунды, а ненайденные честно подсветит красным.
+              </p>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,0.035);border:1px solid rgba(255,255,255,0.08)">
+              <span style="font-size:12.5px;color:var(--text-muted)">142 / 142 matched</span>
+              <span style="font-family:var(--font-mono);font-size:12.5px;color:#ff859e;font-weight:600">100% EXACT</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Metrics -->
+    <section class="section" style="padding-top:16px;padding-bottom:40px">
+      <div class="container">
+        <div class="metrics-grid">
+          <div class="metric-card reveal">
+            <div class="metric-val">0 ₽ / 0 ads</div>
+            <div class="metric-title" data-i18n="m1_title">Никакой рекламы и входа</div>
+            <div class="metric-desc" data-i18n="m1_desc">Никаких подписок, баннеров и телеметрии. Библиотека хранится локально на твоём устройстве.</div>
+          </div>
+          <div class="metric-card reveal">
+            <div class="metric-val">~65 MB</div>
+            <div class="metric-title" data-i18n="m2_title">Минимальное потребление RAM</div>
+            <div class="metric-desc" data-i18n="m2_desc">Не нагружает систему во время игр. Работает в разы легче Electron-плееров.</div>
+          </div>
+          <div class="metric-card reveal">
+            <div class="metric-val">&lt; 0.5 s</div>
+            <div class="metric-title" data-i18n="m3_title">Мгновенный старт трека</div>
+            <div class="metric-desc" data-i18n="m3_desc">Собственный потоковый прокси, умный кэш и предзагрузка следующих песен в очереди.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download -->
+    <section class="section" id="download">
+      <div class="container">
+        <div class="section-kicker">/download</div>
+        <h2 class="section-title" data-i18n="dl_heading">Скачай Pulse прямо сейчас</h2>
+        <p class="section-desc" data-i18n="dl_desc">
+          Без регистрации и ожидания. Все установочные файлы раздаются напрямую через глобальную сеть Cloudflare Edge CDN.
+        </p>
+
+        <div class="download-grid">
+          <div class="dl-card featured reveal">
+            <div class="dl-top">
+              <div class="dl-platform">
+                <div class="dl-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.45 10.94 4.3v7.15H3V5.45zm0 13.1 7.94 1.15v-7.1H3v5.95zm8.84 1.28L21 21v-8.4h-9.16v7.23zm0-15.66v7.28H21V3l-9.16 1.17z"/></svg>
+                </div>
+                <div>
+                  <h3>Windows</h3>
+                  <p>Windows 10 / 11 · 64-bit</p>
+                </div>
+              </div>
+              <span class="ver-pill" id="dl-win-ver">v1.2.1</span>
+            </div>
+
+            <ul class="dl-list">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="win_f1">Установщик с выбором папки (диск D: / C:)</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="win_f2">Прозрачный оверлей + живые тексты + Discord RPC</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="win_f3">Автообновление внутри плеера с Cloudflare</span>
+              </li>
+            </ul>
+
+            <div class="dl-actions">
+              <a id="card-dl-win" class="btn btn-primary" href="https://pulse-updates.t1nkq.workers.dev/Pulse-Setup.exe" data-dl-kind="windows">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span data-i18n="dl_win_btn">Скачать Pulse-Setup.exe</span>
+                <span class="btn-sub" id="card-win-size">7.6 MB</span>
+              </a>
+              <div class="dl-alt-row">
+                <a id="card-dl-portable" class="dl-alt-link" href="https://pulse-updates.t1nkq.workers.dev/Pulse.exe" data-dl-kind="portable" data-i18n="dl_portable">или портативный Pulse.exe (без установки)</a>
+                <button class="sha-btn" id="copy-win-sha" data-sha="">SHA-256</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="dl-card reveal">
+            <div class="dl-top">
+              <div class="dl-platform">
+                <div class="dl-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.46 11.46 0 0 0-8.94 0L5.65 5.67c-.19-.28-.54-.37-.83-.22-.3.16-.42.54-.26.85L6.4 9.48A10.78 10.78 0 0 0 1 18h22a10.78 10.78 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>
+                </div>
+                <div>
+                  <h3>Android</h3>
+                  <p>Android 8.0+ · arm64 & armv7</p>
+                </div>
+              </div>
+              <span class="ver-pill" id="dl-apk-ver">v1.2.6</span>
+            </div>
+
+            <ul class="dl-list">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="apk_f1">6 нативных виджетов для рабочего стола</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="apk_f2">Островок HyperOS, экран блокировки и фоновое аудио</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="apk_f3">Постоянная синхронизация с ПК по коду</span>
+              </li>
+            </ul>
+
+            <div class="dl-actions">
+              <a id="card-dl-apk" class="btn btn-glass" href="https://pulse-updates.t1nkq.workers.dev/Pulse.apk" data-dl-kind="android">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span data-i18n="dl_apk_btn">Скачать Pulse-Android.apk</span>
+                <span class="btn-sub" id="card-apk-size">19.8 MB</span>
+              </a>
+              <div class="dl-alt-row">
+                <span data-i18n="apk_note">Подписанный релизный APK · Обновляется поверх</span>
+                <button class="sha-btn" id="copy-apk-sha" data-sha="">SHA-256</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cdn-note reveal">
+          <div class="cdn-badge">
+            <span class="live-dot" style="background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,0.2)"></span>
+            <span>Cloudflare Edge CDN · Online</span>
+          </div>
+          <span data-i18n="cdn_desc">Установщик и APK загружаются напрямую с серверов Cloudflare без ограничений скорости и без хранения бинарников в GitHub.</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="brand" style="font-size:14.5px">
+        <span class="brand-mark" style="width:24px;height:24px;border-radius:7px">
+          <svg viewBox="0 0 24 24" fill="none" style="width:14px;height:14px">
+            <path fill="#FF2D55" d="M5.8,3.6 C6.8,3.6 7.5,4.4 7.3,5.4 L4.9,18.9 C4.7,19.9 3.8,20.5 2.8,20.4 C1.8,20.2 1.2,19.3 1.4,18.3 L3.8,4.8 C4.0,4.0 4.8,3.6 5.8,3.6 Z"/>
+            <path fill="#FF4D6D" d="M13.2,3.6 C14.2,3.6 14.9,4.4 14.7,5.4 L13.1,14.2 C12.9,15.2 12.0,15.8 11.0,15.7 C10.0,15.5 9.4,14.6 9.6,13.6 L11.2,4.8 C11.4,4.0 12.2,3.6 13.2,3.6 Z"/>
+            <path fill="#FF7A96" d="M20.2,6.2 C21.2,6.2 21.9,7.0 21.7,8.0 L20.8,12.8 C20.6,13.8 19.7,14.4 18.7,14.3 C17.7,14.1 17.1,13.2 17.3,12.2 L18.2,7.4 C18.4,6.6 19.2,6.2 20.2,6.2 Z"/>
+          </svg>
+        </span>
+        <span>Pulse</span>
+      </div>
+      <span data-i18n="footer_copy">Бесплатный музыкальный плеер без рекламы и подписок.</span>
+      <div class="footer-links">
+        <a href="#features" data-i18n="nav_features">Возможности</a>
+        <a href="#android" data-i18n="nav_android">Android</a>
+        <a href="#download" data-i18n="nav_download">Скачать</a>
+        <a href="https://github.com/T1nkq/pulse-web" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="site-toast" id="site-toast" role="status" aria-live="polite"></div>
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+# Never commit installer or APK binaries to GitHub — all binaries are served from Cloudflare Edge CDN
+*.exe
+*.apk
+*.msi
+*.zip
+*.gz
+.DS_Store
+Thumbs.db
+node_modules/
+.wrangler/
